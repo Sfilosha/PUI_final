@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "author": "Smart Pill Organizer",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -67.2,
+      "left": -14.36,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -140.86,
+      "left": -287.77,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "neo0",
+      "top": 232.8,
+      "left": -92.9,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "neo1",
+      "top": 232.8,
+      "left": 12.7,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "neo2",
+      "top": 232.8,
+      "left": 118.3,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "neo3",
+      "top": 232.8,
+      "left": 214.3,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "lid0",
+      "top": 273.2,
+      "left": -92.9,
+      "attrs": { "label": "MORNING" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text_lid0",
+      "top": 326.4,
+      "left": -115.2,
+      "attrs": { "text": "MORNING" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "lid1",
+      "top": 273.2,
+      "left": 12.7,
+      "attrs": { "label": "NOON" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text_lid1",
+      "top": 326.4,
+      "left": 9.6,
+      "attrs": { "text": "NOON" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "lid2",
+      "top": 273.2,
+      "left": 118.3,
+      "attrs": { "label": "EVENING" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text_lid2",
+      "top": 326.4,
+      "left": 115.2,
+      "attrs": { "text": "EVENING" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "lid3",
+      "top": 273.2,
+      "left": 214.3,
+      "attrs": { "label": "NIGHT" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text_lid3",
+      "top": 326.4,
+      "left": 220.8,
+      "attrs": { "text": "NIGHT" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ovr",
+      "top": 23.15,
+      "left": 163.2,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_ovr",
+      "top": -128.2,
+      "left": 134.4,
+      "attrs": { "color": "grey", "label": "OVERRIDE" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_refill",
+      "top": 23.15,
+      "left": 249.6,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_refill",
+      "top": -216.4,
+      "left": -256.1,
+      "attrs": { "label": "REFILL" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -254.4,
+      "left": -288,
+      "attrs": { "text": "Refill Mode" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_fault",
+      "top": -128.2,
+      "left": 211.2,
+      "attrs": { "color": "red", "label": "FAULT" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz",
+      "top": -151.2,
+      "left": -161.4,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["esp:21", "oled:SDA", "green", ["v0"]],
+    ["esp:22", "oled:SCL", "green", ["v0"]],
+    ["esp:3V3", "oled:VCC", "red", ["v0"]],
+    ["esp:GND", "oled:GND", "black", ["v0"]],
+    ["esp:5V", "neo0:VCC", "red", ["v0"]],
+    ["esp:GND", "neo0:GND", "black", ["v0"]],
+    ["esp:5V", "neo1:VCC", "red", ["v0"]],
+    ["esp:GND", "neo1:GND", "black", ["v0"]],
+    ["esp:5V", "neo2:VCC", "red", ["v0"]],
+    ["esp:GND", "neo2:GND", "black", ["v0"]],
+    ["esp:5V", "neo3:VCC", "red", ["v0"]],
+    ["esp:GND", "neo3:GND", "black", ["v0"]],
+    ["esp:15", "neo0:DIN", "green", ["v0"]],
+    ["neo0:DOUT", "neo1:DIN", "green", ["v0"]],
+    ["neo1:DOUT", "neo2:DIN", "green", ["v0"]],
+    ["neo2:DOUT", "neo3:DIN", "green", ["v0"]],
+    ["esp:13", "lid0:2", "blue", ["v0"]],
+    ["esp:GND", "lid0:1", "black", ["v0"]],
+    ["esp:12", "lid1:2", "blue", ["v0"]],
+    ["esp:GND", "lid1:1", "black", ["v0"]],
+    ["esp:14", "lid2:2", "blue", ["v0"]],
+    ["esp:GND", "lid2:1", "black", ["v0"]],
+    ["esp:27", "lid3:2", "blue", ["v0"]],
+    ["esp:GND", "lid3:1", "black", ["v0"]],
+    ["esp:3V3", "r_ovr:1", "red", ["v0"]],
+    ["esp:34", "r_ovr:2", "green", ["v0"]],
+    ["esp:34", "btn_ovr:2.l", "yellow", ["v0"]],
+    ["esp:GND", "btn_ovr:1.l", "black", ["v0"]],
+    ["esp:3V3", "r_refill:1", "red", ["v0"]],
+    ["esp:35", "r_refill:2", "green", ["v0"]],
+    ["esp:35", "sw_refill:2", "yellow", ["v0"]],
+    ["esp:GND", "sw_refill:1", "black", ["v0"]],
+    ["esp:0", "btn_fault:2.l", "yellow", ["v0"]],
+    ["esp:GND", "btn_fault:1.l", "black", ["v0"]],
+    ["esp:25", "buz:1", "purple", ["v0"]],
+    ["esp:GND", "buz:2", "black", ["v0"]]
+  ],
+  "dependencies": {}
+}
